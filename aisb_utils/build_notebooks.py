@@ -437,8 +437,9 @@ if IN_COLAB:
     for name in SECRETS:
         try:
             env[name] = userdata.get(name)
-        except Exception:
-            print(f"WARNING: add a Colab secret named {{name}} (key icon in the left sidebar) and give this notebook access.")
+        except Exception as e:
+            print(f"WARNING: could not read the Colab secret {{name}} ({{type(e).__name__}}). Add it (key icon in "
+                  "the left sidebar), click 'Grant access' when asked, then re-run this cell.")
     env_file.write_text("".join(f"{{k}}={{v}}\\n" for k, v in env.items()))
     os.environ.update({{k: v for k, v in env.items() if v}})
 
