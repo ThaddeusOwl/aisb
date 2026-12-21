@@ -238,3 +238,6 @@ instructor_setup/
 
 # macOS Finder metadata
 .DS_Store
+
+# Created by the Colab notebooks setup cell
+colab_notebook.py

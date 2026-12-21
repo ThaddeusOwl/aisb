@@ -448,8 +448,13 @@ if IN_COLAB:
 # Make this section's folder importable (for its *_test.py module and helpers).
 if str(Path.cwd()) not in sys.path:
     sys.path.insert(0, str(Path.cwd()))
-# The exercise code locates the repo from __file__, as if it ran from a file in this folder.
-__file__ = str(Path.cwd() / "{solution}")
+# The exercise code finds files relative to __file__, as if it ran from a file in this folder.
+# Point it at an empty placeholder, not the solution file: a subprocess started with
+# multiprocessing's "spawn" method (vLLM does this) re-runs whatever __file__ names.
+placeholder = Path.cwd() / "colab_notebook.py"
+if not placeholder.exists():
+    placeholder.write_text("# Stands in for __file__ in the Colab notebooks. Intentionally empty.\\n")
+__file__ = str(placeholder)
 print(f"Ready: working in {{Path.cwd()}}")
 '''
 
@@ -463,7 +468,6 @@ def setup_code(section: Section, repo: str, branch: str) -> str:
         section=section.folder,
         packages=json.dumps(packages),
         secrets=json.dumps(cfg.secrets),
-        solution=section.solution.name,
     )
 
 
