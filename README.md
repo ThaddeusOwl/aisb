@@ -1,13 +1,10 @@
 # AI Security Bootcamp
 
-Welcome to the [AI Security Bootcamp](https://www.aisb.dev/)! AISB is a 7-day intensive program for senior security professionals, focused on frontier AI Security.
-This repo contains the exercises and links to the reading material you will go through during the bootcamp.
+Forked version of the [AI Security Bootcamp](https://www.aisb.dev/) curriculum and currently being edited to work on Colab. AISB is a 7-day intensive program for senior security professionals, focused on frontier AI Security.
+This repo contains the exercises and links to the reading material students go through during the bootcamp.
 
-**Studying remotely or part-time?** Every section is also available as a Google Colab notebook, ARENA-style: see [COLAB.md](COLAB.md) for the notebook links and the runtime each section needs.
+**Studying remotely or part-time?** Every section is also available as a Google Colab noteboo: see [COLAB.md](COLAB.md) for the notebook links and the runtime each section needs.
 
-## Curriculum overview
-
-Each content day starts with a one-hour lecture followed by six hours of paired labs. Review the required background in each section's README before that day.
 
 **Day 1 - LLM Internals**
 
