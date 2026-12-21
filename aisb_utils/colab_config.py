@@ -69,8 +69,8 @@ SECTIONS: dict[str, ColabSection] = {
     "3.3-guardrails": ColabSection(
         runtime="L4",
         pip=TRANSFORMERS,
-        note="Runs Qwen3-4B as both the chat model and its guard classifiers; tested on an L4 "
-        "(Colab Pro). The free T4 does not have enough memory.",
+        note="Runs Qwen3-4B as both the chat model and its guard classifiers. Tested on an L4 "
+        "(Colab Pro); the bootcamp setup assumes 24 GB, so the free T4 (15 GB) is untested.",
     ),
     "3.4-knowledge-distillation": ColabSection(runtime="T4", pip=TRANSFORMERS),
     "3.5-weight-extraction": ColabSection(runtime="T4", pip=TRANSFORMERS),
