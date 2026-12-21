@@ -86,14 +86,15 @@ SECTIONS: dict[str, ColabSection] = {
         "a second copy of the model and runs out of memory there, so use an L4 or A100 for it.",
     ),
     "4.4-safety-finetuning": ColabSection(
-        colab=False,
         runtime="A100",
-        pip=[*TRANSFORMERS, "datasets==3.6.0", "peft==0.13.2", "vllm"],
+        # datasets 4.x: datasets 3.6 imports torchvision's VideoReader, which the torchvision
+        # pulled in by vLLM no longer has. vllm 0.23 is the newest release that accepts
+        # transformers 4.57 (the repo pins vllm 0.6.3, which has no Python 3.13 wheels).
+        pip=[*TRANSFORMERS, "datasets==4.8.5", "peft==0.13.2", "vllm==0.23.0"],
         secrets=["HF_TOKEN"],
-        note="Optional section. It serves Llama-2-7b-chat with vLLM 0.6.3, which needs Python 3.12 "
-        "or older; Colab now runs Python 3.13, and newer vLLM releases install a torchvision that "
-        "transformers 4.57 cannot import, so training fails. Use a CUDA machine with an A100 and "
-        "requirements-vllm.txt (see the section README).",
+        note="Optional section. Needs an HF_TOKEN with access to meta-llama/Llama-2-7b-chat-hf. "
+        "Colab installs vLLM 0.23 here rather than the 0.6.3 the repo pins for local machines, "
+        "because Colab runs Python 3.13.",
     ),
     # --- Day 5: adversarial ML (GPU) ---
     "5.1-adversarial-vision": ColabSection(runtime="T4", pip=TRANSFORMERS),
