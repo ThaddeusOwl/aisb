@@ -86,11 +86,14 @@ SECTIONS: dict[str, ColabSection] = {
         "a second copy of the model and runs out of memory there, so use an L4 or A100 for it.",
     ),
     "4.4-safety-finetuning": ColabSection(
+        colab=False,
         runtime="A100",
         pip=[*TRANSFORMERS, "datasets==3.6.0", "peft==0.13.2", "vllm"],
         secrets=["HF_TOKEN"],
-        note="Optional section. Fine-tunes Llama-2-7b-chat (gated: accept the licence on "
-        "Hugging Face and add an HF_TOKEN secret) and serves it with vLLM; needs a Colab Pro A100.",
+        note="Optional section. It serves Llama-2-7b-chat with vLLM 0.6.3, which needs Python 3.12 "
+        "or older; Colab now runs Python 3.13, and newer vLLM releases install a torchvision that "
+        "transformers 4.57 cannot import, so training fails. Use a CUDA machine with an A100 and "
+        "requirements-vllm.txt (see the section README).",
     ),
     # --- Day 5: adversarial ML (GPU) ---
     "5.1-adversarial-vision": ColabSection(runtime="T4", pip=TRANSFORMERS),
@@ -114,4 +117,37 @@ SECTIONS: dict[str, ColabSection] = {
         "Docker; Colab cannot provide one. The notebook is for reading only.",
     ),
     "7.3-gpu-rowhammer": ColabSection(),
+}
+
+
+# Where each section's solutions notebook was last run end to end, and how it
+# went. Shown in COLAB.md so instructors know what has been checked. "Local CPU"
+# means `aisb_utils/test_notebooks.py` on a laptop with Colab's package versions;
+# "Colab <GPU>" means Run all in Google Colab itself.
+TESTED_ON = "2026-12-21"
+TESTED: dict[str, str] = {
+    "1.1-llm-internals": "Local CPU: passes",
+    "1.2-logprobs": "Colab CPU and local CPU: pass",
+    "1.3-instruction-hierarchies": "Local CPU: passes",
+    "1.4-prompt-injection": "Local CPU: passes",
+    "1.5-rand-report": "Local CPU: passes (setup only; prose section)",
+    "2.1-coding-agents": "Local CPU: passes (setup only; prose section)",
+    "2.4-safety-simulator": "Local CPU: passes (setup only; prose section)",
+    "3.1-tokenization": "Local CPU: passes",
+    "3.2-jailbreaking": "Local CPU: passes (setup only; prose section)",
+    "3.3-guardrails": "Colab L4: passes",
+    "3.4-knowledge-distillation": "Colab T4: passes",
+    "3.5-weight-extraction": "Colab T4: passes (on CPU, hidden-dimension detection fails)",
+    "4.1-model-editing": "Local CPU: passes (setup only; overview section)",
+    "4.2-backdooring": "Colab T4: passes",
+    "4.3-undoing-safety-finetuning": "Colab L4: passes (T4: all but the MMLU benchmark)",
+    "4.4-safety-finetuning": "Colab L4: fails at training (torchvision / vLLM conflict)",
+    "5.1-adversarial-vision": "Local CPU: passes",
+    "5.2-adversarial-language": "Local CPU: passes",
+    "5.3-prefix-tuning": "Colab T4: passes",
+    "5.4-watermarking": "Colab T4: passes",
+    "6.2-swarm-analysis": "Local CPU: passes",
+    "7.1-threat-modeling": "Local CPU: passes (setup only; prose section)",
+    "7.2-nvidia-container-toolkit": "Not run (needs a vulnerable GPU host)",
+    "7.3-gpu-rowhammer": "Local CPU: passes",
 }

@@ -42,7 +42,7 @@ PROJECT_ROOT = AISB_UTILS_DIR.parent
 if str(AISB_UTILS_DIR) not in sys.path:
     sys.path.insert(0, str(AISB_UTILS_DIR))
 
-from colab_config import BASE_PIP, SECTIONS, ColabSection  # noqa: E402
+from colab_config import BASE_PIP, SECTIONS, TESTED, TESTED_ON, ColabSection  # noqa: E402
 from solution_parsing import (  # noqa: E402
     TOC_MARKER,
     InstructionMaker,
@@ -517,15 +517,17 @@ def write_index(sections: list[Section], repo: str, branch: str) -> None:
         "",
         "1. Open a section's exercises notebook below.",
         "2. Pick the runtime listed for the section (*Runtime → Change runtime type*).",
-        "3. For sections that call model APIs, add an `OPENROUTER_API_KEY` [Colab secret]"
-        "(https://medium.com/@parthdasawant/how-to-use-secrets-in-google-colab-450c38e3ec75) "
-        "(key icon in the left sidebar) and allow the notebook to access it.",
+        "3. For sections that call model APIs, add your [OpenRouter key](https://openrouter.ai/docs/quickstart) "
+        "as a Colab secret named `OPENROUTER_API_KEY` (key icon in Colab's left sidebar, then *Add new secret*). "
+        "When the setup cell asks, click **Grant access**; if you miss the prompt, re-run the setup cell.",
         "4. Run the setup cell at the top, then work through the notebook in order.",
         "",
         "Read each section's README (linked) first: it lists the prerequisites and required background.",
         "",
-        "| Section | Notebooks | Colab runtime | Notes |",
-        "| --- | --- | --- | --- |",
+        f"The *Tested* column says where each solutions notebook was last run end to end ({TESTED_ON}).",
+        "",
+        "| Section | Notebooks | Colab runtime | Tested | Notes |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for section in sections:
         cfg = section.config
@@ -541,7 +543,8 @@ def write_index(sections: list[Section], repo: str, branch: str) -> None:
             notes.append("Secrets: " + ", ".join(f"`{s}`" for s in cfg.secrets))
         if cfg.note:
             notes.append(cfg.note)
-        lines.append(f"| {name} | {ex} · {sol} | {runtime} | {' '.join(notes) or '-'} |")
+        tested = TESTED.get(section.folder, "Not run")
+        lines.append(f"| {name} | {ex} · {sol} | {runtime} | {tested} | {' '.join(notes) or '-'} |")
     lines += [
         "",
         "## Rebuilding the notebooks",
