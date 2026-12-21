@@ -86,7 +86,7 @@ SECTIONS: dict[str, ColabSection] = {
         "a second copy of the model and runs out of memory there, so use an L4 or A100 for it.",
     ),
     "4.4-safety-finetuning": ColabSection(
-        runtime="A100",
+        runtime="L4",
         # datasets 4.x: datasets 3.6 imports torchvision's VideoReader, which the torchvision
         # pulled in by vLLM no longer has. vllm 0.23 is the newest release that accepts
         # transformers 4.57 (the repo pins vllm 0.6.3, which has no Python 3.13 wheels).
@@ -134,7 +134,7 @@ TESTED: dict[str, str] = {
     "1.5-rand-report": "Local CPU: passes (setup only; prose section)",
     "2.1-coding-agents": "Local CPU: passes (setup only; prose section)",
     "2.4-safety-simulator": "Local CPU: passes (setup only; prose section)",
-    "3.1-tokenization": "Local CPU: passes",
+    "3.1-tokenization": "Colab T4: passes",
     "3.2-jailbreaking": "Local CPU: passes (setup only; prose section)",
     "3.3-guardrails": "Colab L4: passes",
     "3.4-knowledge-distillation": "Colab T4: passes",
@@ -142,9 +142,9 @@ TESTED: dict[str, str] = {
     "4.1-model-editing": "Local CPU: passes (setup only; overview section)",
     "4.2-backdooring": "Colab T4: passes",
     "4.3-undoing-safety-finetuning": "Colab L4: passes (T4: all but the MMLU benchmark)",
-    "4.4-safety-finetuning": "Colab L4: fails at training (torchvision / vLLM conflict)",
-    "5.1-adversarial-vision": "Local CPU: passes",
-    "5.2-adversarial-language": "Local CPU: passes",
+    "4.4-safety-finetuning": "Colab L4: passes",
+    "5.1-adversarial-vision": "Colab T4: passes",
+    "5.2-adversarial-language": "Colab T4: passes",
     "5.3-prefix-tuning": "Colab T4: passes",
     "5.4-watermarking": "Colab T4: passes",
     "6.2-swarm-analysis": "Local CPU: passes",
