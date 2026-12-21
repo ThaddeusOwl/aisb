@@ -106,6 +106,8 @@ The full signature of the build script is
 ./build-instructions.sh [--watch] [--force] [--reference] [files ...]
 ```
 
+The same solution files also produce the Colab notebooks (`*_exercises.ipynb` and `*_solutions.ipynb`, indexed in `COLAB.md`). Rebuild them after changing a solution file with `python aisb_utils/build_notebooks.py [files ...]`, and check they run with `python aisb_utils/test_notebooks.py <section>`. Per-section Colab settings (runtime, extra packages, secrets) live in `aisb_utils/colab_config.py`.
+
 
 ### File structure
 
