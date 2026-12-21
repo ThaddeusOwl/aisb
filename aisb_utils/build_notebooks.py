@@ -348,6 +348,7 @@ def solution_dropdown(code: str) -> str:
 RUNTIME_TEXT = {
     "cpu": "a standard **CPU** runtime (no GPU needed)",
     "T4": "a **GPU** runtime: *Runtime → Change runtime type → T4 GPU* (free tier)",
+    "L4": "a **GPU** runtime with 24 GB: *Runtime → Change runtime type → L4 GPU* (Colab Pro)",
     "A100": "a large **GPU** runtime: *Runtime → Change runtime type → A100 GPU* (Colab Pro)",
 }
 
@@ -501,7 +502,7 @@ def section_title(section: Section) -> str:
     return section.folder
 
 
-RUNTIME_LABEL = {"cpu": "CPU", "T4": "T4 GPU (free)", "A100": "A100 GPU (Pro)"}
+RUNTIME_LABEL = {"cpu": "CPU", "T4": "T4 GPU (free)", "L4": "L4 GPU (Pro)", "A100": "A100 GPU (Pro)"}
 
 
 def write_index(sections: list[Section], repo: str, branch: str) -> None:

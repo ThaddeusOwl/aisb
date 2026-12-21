@@ -2,7 +2,8 @@
 
 Each entry says what a section needs on Google Colab:
 
-- `runtime`: "cpu", "T4" (the free Colab GPU) or "A100" (Colab Pro). GPU
+- `runtime`: "cpu", "T4" (the free Colab GPU, 15 GB), "L4" (Colab Pro, 22 GB)
+  or "A100" (Colab Pro, 40 GB). GPU
   runtimes are written into the notebook metadata, so Colab offers the right
   accelerator when the notebook is opened.
 - `pip`: packages to install on top of Colab's preinstalled stack. Colab already
@@ -79,8 +80,10 @@ SECTIONS: dict[str, ColabSection] = {
         runtime="T4", pip=[*TRANSFORMERS, "datasets==3.6.0", "peft==0.13.2"]
     ),
     "4.3-undoing-safety-finetuning": ColabSection(
-        runtime="T4",
+        runtime="L4",
         pip=[*TRANSFORMERS, "jaxtyping", "inspect-ai==0.3.244", "agent-client-protocol<1.0"],
+        note="Everything up to the optional MMLU benchmark runs on a free T4; the benchmark loads "
+        "a second copy of the model and runs out of memory there, so use an L4 or A100 for it.",
     ),
     "4.4-safety-finetuning": ColabSection(
         runtime="A100",
