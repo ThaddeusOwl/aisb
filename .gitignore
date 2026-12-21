@@ -235,3 +235,6 @@ instructor_setup/
 !*_solutions.ipynb
 
 .wrangler
+
+# macOS Finder metadata
+.DS_Store

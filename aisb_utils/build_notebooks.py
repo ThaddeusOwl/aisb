@@ -312,7 +312,7 @@ def build_cells(section: Section, kind: str, repo: str, branch: str) -> list[Cel
             flush()
             code = strip_cell_markers(module.code_for_node(stmt))
             name = stmt.name.value  # type: ignore[attr-defined]
-            title = f"# @title Test: `{name}` (run this cell; double-click to view the test code)\n"
+            title = f"# @title Test code for `{name}` (run this cell)\n"
             cells.append(Cell("code", title + code, metadata={"cellView": "form"}))
             continue
 
